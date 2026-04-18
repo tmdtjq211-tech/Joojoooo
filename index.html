@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>당신의 감정 향기</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --bg-color: #fbfaf8;
+            --text-main: #333333;
+            --text-muted: #7a7a7a;
+            --accent: #8b7d6b;
+            --card-bg: #ffffff;
+            --btn-hover: #736657;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* 길거리 환경을 고려해 헤더 텍스트를 크고 명확하게 */
+        header {
+            text-align: center;
+            padding: 80px 20px 50px;
+            background: linear-gradient(to bottom, rgba(251, 250, 248, 0.6), rgba(251, 250, 248, 1)), 
+                        url('https://images.unsplash.com/photo-1608528577891-eb055944f2e7?auto=format&fit=crop&q=80&w=2000') center/cover;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+            color: #2c2c2c;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* 향기 무드 그리드 (향수병 대신 자연 이미지) */
+        .scent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 70px;
+        }
+
+        .scent-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .scent-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .scent-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .scent-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .scent-notes {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .scent-mood {
+            display: inline-block;
+            background: #f4f1eb;
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* 길거리 인터랙션을 위한 큼직한 버튼 영역 */
+        .emotion-section {
+            text-align: center;
+            background: #ffffff;
+            padding: 50px 20px;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+
+        .emotion-question {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .emotion-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .emotion-btn {
+            background: #fdfdfc;
+            border: 2px solid #e8e3dc;
+            color: var(--text-main);
+            padding: 16px 28px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .emotion-btn:hover, .emotion-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 125, 107, 0.3);
+        }
+
+        /* 결과 표시 영역 */
+        #result-area {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fcfbf9;
+            border-radius: 16px;
+            border: 1px solid #eeebe5;
+            text-align: left;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-desc {
+            font-size: 1.05rem;
+            color: #4a4a4a;
+            line-height: 1.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>당신의 하루를 채우는 감정 향기</h1>
+        <p class="subtitle">마음을 어루만지는 자연의 오일로 나만의 룸 스프레이 무드를 찾아보세요.</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Base Mood Collection</h2>
+        <div class="scent-grid">
+            <div class="scent-card">
+                <img src="https://images.unsplash.com/photo-1605260529566-6816075e8281?auto=format&fit=crop&q=80&w=600" alt="포근한 코튼" class="scent-image">
+                <div class="scent-info">
+                    <div class="scent-name">포근한 코튼 & 화이트 머스크</div>
+                    <div class="scent-notes">머스크, 바닐라, 부드러운 린넨</div>
+                    <div class="scent-mood">#순수함 #따뜻한_위로</div>
+                </div>
+            </div>
+            <div class="scent-card">
+                <img src="https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&q=80&w=600" alt="바다 물결" class="scent-image">
+                <div class="scent-info">
+                    <div class="scent-name">푸른 바다의 마린 스위트</div>
+                    <div class="scent-notes">씨 솔트, 물안개, 아쿠아</div>
+                    <div class="scent-mood">#자유로움 #답답함_해소</div>
+                </div>
+            </div>
+            <div class="scent-card">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80&w=600" alt="깊은 숲" class="scent-image">
+                <div class="scent-info">
+                    <div class="scent-name">새벽 안개 낀 깊은 숲</div>
+                    <div class="scent-notes">시더우드, 샌달우드, 젖은 흙</div>
+                    <div class="scent-mood">#단단함 #내면의_고요</div>
+                </div>
+            </div>
+            <div class="scent-card">
+                <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&q=80&w=600" alt="상큼한 시트러스" class="scent-image">
+                <div class="scent-info">
+                    <div class="scent-name">햇살을 머금은 과수원</div>
+                    <div class="scent-notes">스위트 오렌지, 유자, 네롤리</div>
+                    <div class="scent-mood">#생동감 #긍정_에너지</div>
+                </div>
+            </div>
+            <div class="scent-card">
+                <img src="https://images.unsplash.com/photo-1498842812179-c81beecf902c?auto=format&fit=crop&q=80&w=600" alt="라벤더 허브" class="scent-image">
+                <div class="scent-info">
+                    <div class="scent-name">바람이 머무는 허브 정원</div>
+                    <div class="scent-notes">라벤더, 카모마일, 로즈마리</div>
+                    <div class="scent-mood">#완벽한_휴식 #편안함</div>
+                </div>
+            </div>
+            <div class="scent-card">
+                <img src="https://images.unsplash.com/photo-1522684487319-f574cd5937cf?auto=format&fit=crop&q=80&w=600" alt="아침 이슬 꽃" class="scent-image">
+                <div class="scent-info">
+                    <div class="scent-name">아침 이슬이 맺힌 하얀 꽃</div>
+                    <div class="scent-notes">은방울꽃, 자스민, 그린티</div>
+                    <div class="scent-mood">#투명함 #마음의_정화</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="emotion-section">
+            <div class="emotion-question">오늘 하루, 당신에게 필요한 감정은 무엇인가요?</div>
+            <p style="color: #7a7a7a; margin-bottom: 24px;">끌리는 단어를 하나만 터치해 보세요.</p>
+            
+            <div class="emotion-buttons">
+                <button class="emotion-btn" onclick="showPrescription('위로', this)">🫂 위로</button>
+                <button class="emotion-btn" onclick="showPrescription('격려', this)">✨ 격려</button>
+                <button class="emotion-btn" onclick="showPrescription('용기', this)">🌳 용기</button>
+                <button class="emotion-btn" onclick="showPrescription('편안함', this)">🍃 편안함</button>
+                <button class="emotion-btn" onclick="showPrescription('용서', this)">🕊️ 용서</button>
+                <button class="emotion-btn" onclick="showPrescription('동기부여', this)">🔥 동기부여</button>
+            </div>
+
+            <div id="result-area">
+                <div class="result-title" id="r-title"></div>
+                <div class="result-desc" id="r-desc"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prescriptions = {
+            '위로': {
+                icon: "🫂",
+                title: "따뜻한 바닐라와 포근한 화이트 머스크",
+                desc: "지치고 상처받은 마음에는 날카로운 자극이 없는 부드러운 향이 필요합니다. 체온과 가장 닮은 머스크 향이나, 달콤한 바닐라 오일이 마치 누군가 당신을 말없이 꼭 안아주는 듯한 심리적 안정감을 채워줍니다."
+            },
+            '격려': {
+                icon: "✨",
+                title: "상큼한 스위트 오렌지와 네롤리",
+                desc: "주저앉고 싶을 때, 기분 전환이 절실하다면 햇살을 듬뿍 머금은 시트러스 계열의 향이 제격입니다. 톡톡 튀는 긍정적인 에너지가 당신의 어깨를 가볍게 두드리며 '다시 해볼 수 있어'라고 맑은 에너지를 불어넣어 줍니다."
+            },
+            '용기': {
+                icon: "🌳",
+                title: "묵직한 시더우드와 흙내음(베티버)",
+                desc: "중요한 결정을 앞두고 있거나 두려움을 마주해야 할 때, 가볍게 날아가는 향보다는 땅에 단단히 뿌리를 내린 듯한 우디(Woody) 향이 필요합니다. 깊은 나무 기둥의 향취가 당신의 중심을 단단하게 잡아주고 내면의 강인함을 일깨웁니다."
+            },
+            '편안함': {
+                icon: "🍃",
+                title: "잔잔한 라벤더와 카모마일",
+                desc: "끊임없는 생각들로 머리가 복잡하다면, 교감신경을 안정시켜 주는 허브 계열 오일이 필요합니다. 라벤더나 맑은 카모마일 향은 긴장된 근육을 이완시키고, 아늑한 침실에 누워 있는 듯한 완벽한 휴식의 무드를 만들어 줍니다."
+            },
+            '용서': {
+                icon: "🕊️",
+                title: "투명한 아쿠아와 여린 은방울꽃",
+                desc: "타인 혹은 나 자신을 향한 무거운 마음을 씻어내고 싶을 때입니다. 탁하지 않고 투명한 물의 향기나, 맑고 여린 하얀 꽃잎의 향이 응어리진 감정을 부드럽게 헹구어내고 다시 시작할 수 있는 여백을 만들어 줍니다."
+            },
+            '동기부여': {
+                icon: "🔥",
+                title: "시원한 페퍼민트와 날카로운 로즈마리",
+                desc: "나태해진 자신을 다잡고 뜨거운 열정을 다시 불태우고 싶다면, 감각을 깨우는 스파이시하고 시원한 민트나 허브 향이 좋습니다. 뇌를 번쩍 깨우는 듯한 청량감이 무기력함을 몰아내고 앞으로 나아갈 추진력을 더해줍니다."
+            }
+        };
+
+        function showPrescription(emotion, btnElement) {
+            document.querySelectorAll('.emotion-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const resultArea = document.getElementById('result-area');
+            const titleEl = document.getElementById('r-title');
+            const descEl = document.getElementById('r-desc');
+
+            const data = prescriptions[emotion];
+            titleEl.innerHTML = `${data.icon} 추천 오일 블렌딩 : ${data.title}`;
+            descEl.innerHTML = data.desc;
+
+            // 리렌더링 애니메이션
+            resultArea.style.display = 'none';
+            setTimeout(() => {
+                resultArea.style.display = 'block';
+            }, 10);
+        }
+    </script>
+</body>
+</html>
